@@ -1,0 +1,90 @@
+classDiagram
+    direction TB
+
+    class Autenticable {
+        <<interface>>
+        +autenticar(String email, String password) boolean
+    }
+
+    class Usuario {
+        <<abstract>>
+        -int id
+        -String nombre
+        -String email
+        -String password
+        -List~Elemento~ elementos
+        +autenticar(String email, String password) boolean
+        +crearElemento(Elemento elemento) boolean*
+        +compartirTarea(Tarea tarea, Usuario destinatario) boolean*
+        +listarElementos() void
+        +getTipoUsuario() String*
+        #contarTareasActivas() int
+    }
+
+    class UsuarioClasico {
+        -int LIMITE_TAREAS_ACTIVAS$
+        +verificarLimiteTareas() boolean
+        +crearElemento(Elemento elemento) boolean
+        +compartirTarea(Tarea tarea, Usuario destinatario) boolean
+        +getTipoUsuario() String
+    }
+
+    class UsuarioPremium {
+        +accesoCompleto() void
+        +crearElemento(Elemento elemento) boolean
+        +compartirTarea(Tarea tarea, Usuario destinatario) boolean
+        +getTipoUsuario() String
+    }
+
+    class Elemento {
+        <<abstract>>
+        #int id
+        #String titulo
+        #String descripcion
+        #Prioridad prioridad
+        +mostrarInfo() void*
+    }
+
+    class Tarea {
+        -Estado estado
+        +cambiarEstado(Estado nuevoEstado) void
+    }
+
+    class Recordatorio {
+        -LocalDate fecha
+        +activarAlerta() void
+    }
+
+    class Prioridad {
+        <<enumeration>>
+        ALTA
+        MEDIA
+        BAJA
+        +getColor() String
+    }
+
+    class Estado {
+        <<enumeration>>
+        PENDIENTE
+        EN_PROGRESO
+        COMPLETADA
+        CANCELADA
+    }
+
+    class GestorTareas {
+        -List~Usuario~ usuarios
+        +registrarUsuario(Usuario usuario) void
+        +autenticarUsuario(String email, String password) Usuario
+        +mostrarTodosLosElementos() void
+        +activarAlertasRecordatorios() void
+    }
+
+    Autenticable <|.. Usuario : implements
+    Usuario <|-- UsuarioClasico : extends
+    Usuario <|-- UsuarioPremium : extends
+    Elemento <|-- Tarea : extends
+    Elemento <|-- Recordatorio : extends
+    Usuario "1" o-- "*" Elemento : elementos
+    Tarea --> Estado : estado
+    Elemento --> Prioridad : prioridad
+    GestorTareas "1" o-- "*" Usuario : usuarios

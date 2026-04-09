@@ -1,0 +1,70 @@
+classDiagram
+    direction TB
+
+    class ana ["ana : UsuarioClasico"] {
+        id = 1
+        nombre = "Ana Lopez"
+        email = "ana@mail.com"
+        password = "ana123"
+    }
+
+    class carlos ["carlos : UsuarioPremium"] {
+        id = 2
+        nombre = "Carlos Ramirez"
+        email = "carlos@mail.com"
+        password = "carlos456"
+    }
+
+    class maria ["maria : UsuarioClasico"] {
+        id = 3
+        nombre = "Maria Garcia"
+        email = "maria@mail.com"
+        password = "maria789"
+    }
+
+    class tarea1 ["tarea1 : Tarea"] {
+        id = 1
+        titulo = "Disenar diagrama UML"
+        descripcion = "Crear diagrama de clases"
+        prioridad = ALTA
+        estado = EN_PROGRESO
+    }
+
+    class tarea2 ["tarea2 : Tarea"] {
+        id = 2
+        titulo = "Implementar modelo"
+        descripcion = "Codificar clases en Java"
+        prioridad = MEDIA
+        estado = EN_PROGRESO
+    }
+
+    class tarea3 ["tarea3 : Tarea"] {
+        id = 3
+        titulo = "Escribir README"
+        descripcion = "Documentar el proyecto"
+        prioridad = BAJA
+        estado = COMPLETADA
+    }
+
+    class rec1 ["rec1 : Recordatorio"] {
+        id = 5
+        titulo = "Reunion de equipo"
+        descripcion = "Reunion semanal del proyecto"
+        prioridad = ALTA
+        fecha = 2026-04-15
+    }
+
+    class rec2 ["rec2 : Recordatorio"] {
+        id = 6
+        titulo = "Fecha limite entregable"
+        descripcion = "Entregar primer avance"
+        prioridad = ALTA
+        fecha = 2026-04-30
+    }
+
+    ana --> tarea1 : elementos
+    ana --> tarea2 : elementos
+    ana --> rec1 : elementos
+    carlos --> tarea3 : elementos
+    carlos --> rec2 : elementos
+    carlos --> tarea1 : elementos (compartida)
